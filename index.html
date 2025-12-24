@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>تالا حبيبتي ❤️</title>
+<style>
+body {
+  font-family: Arial, Tahoma;
+  text-align: center;
+  color: white;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: background 1s;
+}
+
+h2 {
+  color: #ffdde1;
+  font-size: 36px;
+  text-shadow: 1px 1px 8px #000;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 22px;
+  color: #fff;
+  background: rgba(0,0,0,0.3);
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 90%;
+  text-align: center;
+}
+
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: floatUp 5s linear infinite;
+  color: #ff5c8a;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity:1; }
+  100% { transform: translateY(-500px) scale(1.5); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<h2>تالا ❤️</h2>
+<div id="message">جاري تحميل الرسالة… 💌</div>
+
+<script>
+// ===== الرسائل الخاصة بتالا =====
+const messagesByHour = [
+  "منتصف الليل… تالا أنتِ أمنيتي وحلمي 🌙",
+  "حتى وأنا نعسان، أفكر بكِ دومًا 🤍",
+  "لو كنتِ هنا الآن، كنت سأهمس لك أحبك 💤",
+  "هدوء الليل يذكرني بابتسامتك 🌌",
+  "أحلامي كلها تبدأ باسمك ✨",
+  "صباح الخير يا حبيبتي تالا 🌅",
+  "يوم جديد وأحبك أكثر من الأمس ☀️",
+  "فكرت فيك أول ما صحيت 💕",
+  "أتمنى لك صباحًا جميلاً مثلك 🌸",
+  "اشتقت لك يا توتي 🤍",
+  "وجودك نعمة في حياتي 🌷",
+  "قرب الظهر… قلبي معك ❤️",
+  "وقت الغداء… اشتقت لك 🍽️",
+  "كل ساعة أحبك أكثر 🕐",
+  "أفكر فيك بلا سبب 💭",
+  "وجودك يخفف تعبي 🌼",
+  "أتمنى لو أراك الآن 💖",
+  "قرب المساء… أحبك 🌇",
+  "مساؤك راحة قلبي 🌙",
+  "كل مساء وأنتِ أجمل ما في يومي ✨",
+  "الليل يقترب… وأنتِ أقرب لقلبي 💞",
+  "أحبك بصوت هادئ وعميق 🤍",
+  "تصبحي على خير يا روحي 🌠",
+  "أحبك قبل النوم وبعده 💋"
+];
+
+// ===== تحديث الرسالة فور فتح الصفحة =====
+function updateMessage() {
+  const msgDiv = document.getElementById("message");
+  const hour = new Date().getHours();
+  msgDiv.innerText = messagesByHour[hour] || "أحبك يا تالا 💖";
+}
+updateMessage();
+
+// ===== الخلفية المتغيرة بالألوان =====
+const colors = ["#ff5c8a", "#ff9aae", "#ff6f91", "#ff99aa", "#ff7f9e"];
+let index = 0;
+setInterval(() => {
+  document.body.style.background = colors[index];
+  index = (index + 1) % colors.length;
+}, 5000);
+
+// ===== قلوب متحركة =====
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = (16 + Math.random() * 20) + "px";
+  heart.innerText = "💖";
+  document.body.appendChild(heart);
+  setTimeout(() => { document.body.removeChild(heart); }, 5000);
+}
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
